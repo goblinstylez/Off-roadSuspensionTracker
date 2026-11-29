@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-road Suspension Log – free suspension logbook for MX &amp; enduro</title>
+<meta name="description" content="Log every click, sag and note per ride. Get suggested setups from your own sessions. Free, offline, no account, no ads. For motocross and enduro riders on iPhone.">
+<meta property="og:title" content="Off-road Suspension Log">
+<meta property="og:description" content="Never forget a setup again. The free suspension logbook for motocross and enduro riders.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://goblinstylez.github.io/Off-roadSuspensionTracker/images/icon.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<style>
+  @font-face { font-family: "Headline"; src: url("fonts/headline.woff") format("woff"); font-weight: 800; font-display: swap; }
+  :root {
+    --ink: #19152F;
+    --lavender: #A093D8;
+    --lavender-soft: #E6E0F5;
+    --lime: #C6F25C;
+    --deep: #5B3FC4;
+    --white: #FFFFFF;
+    --head: "Headline", "Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", Impact, sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--white); line-height: 1.5; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { background: var(--ink); color: var(--white); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; max-width: 1080px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .wordmark { font-family: var(--head); font-weight: 800; letter-spacing: 3px; font-size: 18px; color: var(--lavender); text-transform: uppercase; }
+  .bar a.ig { color: var(--lavender-soft); font-size: 15px; text-decoration: none; }
+  .bar a.ig:hover { color: var(--lime); }
+
+  .hero { background: var(--ink); color: var(--white); padding: 40px 0 72px; }
+  .hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .hero-text { flex: 1 1 420px; min-width: 0; }
+  .pill { display: inline-block; background: var(--lime); color: var(--ink); font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+  h1 { font-family: var(--head); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 9vw, 96px); line-height: 0.92; margin: 20px 0 20px; }
+  .lead { font-size: 20px; color: var(--lavender-soft); max-width: 520px; margin: 0 0 28px; }
+  .btn { display: inline-block; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 18px; text-decoration: none; padding: 16px 28px; border-radius: 14px; min-height: 44px; }
+  .btn:hover { background: #d6f87f; }
+  .btn:focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; }
+  .sub { margin: 14px 0 0; font-size: 15px; color: var(--lavender); }
+  .phone { flex: 0 1 300px; margin: 0 auto; border: 10px solid #372E66; border-radius: 48px; overflow: hidden; background: #241E47; }
+  .phone img { border-radius: 38px; }
+
+  section { padding: 72px 0; }
+  h2 { font-family: var(--head); font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 6vw, 56px); line-height: 0.95; margin: 0 0 12px; }
+  .intro { font-size: 18px; max-width: 640px; margin: 0 0 40px; }
+  .features { background: var(--lavender-soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: var(--white); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .num { font-family: var(--head); font-weight: 800; font-size: 44px; line-height: 1; color: var(--deep); }
+  .card h3 { margin: 0; font-size: 20px; }
+  .card p { margin: 0; }
+  .card img { border-radius: 16px; border: 1px solid #DCD4F0; aspect-ratio: 9 / 14; object-fit: cover; object-position: top; width: 100%; height: auto; }
+
+  .privacy { background: var(--lime); }
+  .privacy ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .privacy li { background: var(--ink); color: var(--white); border-radius: 18px; padding: 20px; font-size: 17px; }
+  .privacy li strong { color: var(--lime); display: block; font-size: 19px; }
+
+  .de { background: var(--lavender); }
+  .de p { max-width: 640px; font-size: 18px; }
+  .de .btn { background: var(--ink); color: var(--white); }
+  .de .btn:hover { background: #2a2350; }
+
+  .soon { text-align: center; }
+  .soon p { font-size: 18px; margin: 0 auto; max-width: 560px; }
+
+  footer { background: var(--ink); color: var(--lavender-soft); padding: 32px 0; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  footer a { color: var(--lavender-soft); }
+  footer a:hover { color: var(--lime); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="./" aria-label="Off-road Suspension Log home">
+      <img src="images/icon.png" alt="">
+      <span class="wordmark">Off-road Suspension Log</span>
+    </a>
+    <a class="ig" href="https://www.instagram.com/offroad_suspension_log/">Instagram</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="pill">Free for MX &amp; enduro riders</span>
+        <h1>Never forget a setup again.</h1>
+        <p class="lead">Log every click, sag and note after each ride. Next time you're at the same track, you know exactly what worked.</p>
+        <a class="btn" href="https://apps.apple.com/app/id6746153865">Download free on the App Store</a>
+        <p class="sub">For iPhone · Android coming soon</p>
+      </div>
+      <div class="phone">
+        <img src="images/start.jpg" alt="The app's start screen with Log New Session, Open Logs, Suspension Presets, Manage Bikes, Compare Logs and Compare Presets" width="540" height="1174">
+      </div>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="wrap">
+      <h2>Your setups, sorted.</h2>
+      <p class="intro">A simple logbook built by a rider, for riders who turn their own clickers.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="num">1</div>
+          <h3>Log every session</h3>
+          <p>Track, terrain and condition. Compression, rebound and sag, front and rear. A note on how the bike felt.</p>
+          <img src="images/add_session.jpg" alt="The Add Session form with date, location, terrain, condition, bike and suspension" loading="lazy" width="540" height="1174">
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3>Get suggested setups</h3>
+          <p>Pick a bike, track, terrain or condition. The app averages your own matching sessions and suggests clicks and sag.</p>
+          <img src="images/preset_form.jpg" alt="A new suspension preset with suggested values for each clicker and sag" loading="lazy" width="540" height="1174">
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>Compare and share</h3>
+          <p>Put sessions or presets side by side in one table, then send them to your tuner or riding buddies.</p>
+          <img src="images/comparison.jpg" alt="Two sessions compared side by side in a table" loading="lazy" width="540" height="1174">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <div class="wrap">
+      <h2>Private by design.</h2>
+      <ul>
+        <li><strong>No account</strong>Open the app and log.</li>
+        <li><strong>No ads, no tracking</strong>Free, for real.</li>
+        <li><strong>Stays on your iPhone</strong>Nobody sees your clicks unless you share them.</li>
+        <li><strong>Works offline</strong>No signal at the track? No problem.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="de" lang="de">
+    <div class="wrap">
+      <h2>Auf Deutsch</h2>
+      <p>Off-road Suspension Log ist das kostenlose Fahrwerk-Logbuch für Motocross und Enduro. Notiere Klicks, Sag und Notizen nach jeder Fahrt, erhalte Setup-Vorschläge aus deinen eigenen Sessions und vergleiche Setups nebeneinander. Ohne Konto, ohne Werbung, offline. Die App gibt es komplett auf Deutsch.</p>
+      <a class="btn" href="https://apps.apple.com/de/app/id6746153865">Kostenlos im App Store laden</a>
+    </div>
+  </section>
+
+  <section class="soon">
+    <div class="wrap">
+      <h2>Android?</h2>
+      <p>Coming soon. Follow <a href="https://www.instagram.com/offroad_suspension_log/">@offroad_suspension_log</a> on Instagram to hear first.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Andreas Bächer · Off-road Suspension Log</span>
+    <span><a href="privacy.html">Privacy policy</a> · <a href="https://www.instagram.com/offroad_suspension_log/">Instagram</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
